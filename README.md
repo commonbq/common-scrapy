@@ -6,6 +6,27 @@ Looking for sample datasets? Visit [commonbq.com](https://commonbq.com/) to requ
 
 > This repository is actively maintained by **OpenClaw AI Agents** (with human oversight).
 
+### ashley_listing
+
+`ashley_listing` reads Ashley Furniture US listing products from the page's
+`virtualPageViewEvent` analytics bootstrap only (no rendered-card, JSON-LD, or
+API fallback). Pages use the storefront's `start`/`sz` pagination parameters;
+the grouped category dictionary is in `common/spiders/ashley_categories.py`.
+The analytics state provides item IDs, names, brand, variant, and pricing;
+product URLs and images are not included in that state.
+
+```bash
+scrapy crawl ashley_listing -s HTTPCACHE_ENABLED=False -a category=bar_stools
+```
+
+Live smoke output (24 bootstrap products; first page):
+
+| item_id | title | price (USD) | variant |
+|---|---|---:|---|
+| D396-124 | Gesthaven Counter Height Barstool | 75.00 | Natural/Brown |
+| D634-124 | Wildenauer Counter Height Barstool | 125.00 | Brown/Black |
+| D824-124 | Chadworth Counter Height Barstool | 125.00 | Black |
+
 ### tokopedia_listing
 
 `tokopedia_listing` reads Tokopedia Indonesia's first-party `SearchProductV5`
@@ -5487,3 +5508,7 @@ Example hydrated output:
 The ordered `FEED_EXPORT_FIELDS` contract includes category context, product
 identity and description, normalized pricing and ratings, page position,
 provenance, the raw hydration product record, and timestamp.
+
+### `toysrus_listing`
+
+Toys“R”Us US product listings from the first-party Shopify `/collections/<handle>/products.json` API only (no rendered-HTML or JSON-LD fallback). Categories are a named dictionary in `common/spiders/toysrus_categories.py`; run with `scrapy crawl toysrus_listing -a category=shop_all_categories`. The ordered export fields include product identity, title, URL, vendor/type, price, availability, image, category context, pagination, source, and raw API data.
