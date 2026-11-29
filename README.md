@@ -5487,3 +5487,7 @@ Example hydrated output:
 The ordered `FEED_EXPORT_FIELDS` contract includes category context, product
 identity and description, normalized pricing and ratings, page position,
 provenance, the raw hydration product record, and timestamp.
+
+### `toysrus_listing`
+
+Toys“R”Us US product listings from the first-party Shopify `/collections/<handle>/products.json` API only (no rendered-HTML or JSON-LD fallback). Categories are a named dictionary in `common/spiders/toysrus_categories.py`; run with `scrapy crawl toysrus_listing -a category=shop_all_categories`. The ordered export fields include product identity, title, URL, vendor/type, price, availability, image, category context, pagination, source, and raw API data.
