@@ -109,6 +109,14 @@ scrapy crawl westelm_listing -a category=furniture_sectionals \
   -s HTTPCACHE_ENABLED=False
 ```
 
+### loewe_listing
+
+`loewe_listing` reads product records exclusively from the LOEWE USA category page's hydrated React Query `PRODUCT_SEARCH` cache. The grouped category inventory is in `common/spiders/loewe_categories.py`; requests use `SCRAPEOPS_PROXY` from `.env`. Product identity, title, URL, price, currency, image, and availability come from the hydrated search rows; there is no rendered-card, JSON-LD, or alternate-data fallback. The cache supplies the products rendered for the requested category page.
+
+```bash
+scrapy crawl loewe_listing -s HTTPCACHE_ENABLED=False -a category=women_bags
+```
+
 ## Installation
 
 ```bash
