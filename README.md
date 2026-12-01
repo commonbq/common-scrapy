@@ -5495,3 +5495,29 @@ Example hydrated output:
 The ordered `FEED_EXPORT_FIELDS` contract includes category context, product
 identity and description, normalized pricing and ratings, page position,
 provenance, the raw hydration product record, and timestamp.
+
+
+### apple_listing
+
+`apple_listing` uses one product-data direction: Apple’s server-provided
+`PRODUCT_SELECTION_BOOTSTRAP.productSelectionData`. The bootstrapped `products`
+array provides preconfigured part numbers, configuration identifiers, model
+dimensions and availability state; selected dimension labels and swatch imagery
+come from the same state. No rendered-card or JSON-LD data is used. Product
+selection pages are mapped in the grouped `APPLE_CATEGORIES` dict in
+`common/spiders/apple_categories.py` (10 Mac product-selection routes). Exact
+prices are not present in this bootstrap product record, so `price` is null
+rather than inferred from the aggregate-offer range. Requests use
+`SCRAPEOPS_PROXY`.
+
+```bash
+scrapy crawl apple_listing -s HTTPCACHE_ENABLED=False -a category=macbook_air
+```
+
+Verified live (HTTP 200): 12 preconfigured MacBook Air configurations emitted.
+
+| Part number | Product | Configuration | Price (USD) |
+| --- | --- | --- | ---: |
+| MDH74LL/A | MacBook Air | 13-inch · Silver · 10-core CPU, 8-core GPU | — |
+| MDHE4LL/A | MacBook Air | 13-inch · Midnight · 10-core CPU, 8-core GPU | — |
+| MDHA4LL/A | MacBook Air | 13-inch · Starlight · 10-core CPU, 8-core GPU | — |
