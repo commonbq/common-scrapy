@@ -5521,3 +5521,16 @@ Verified live (HTTP 200): 12 preconfigured MacBook Air configurations emitted.
 | MDH74LL/A | MacBook Air | 13-inch · Silver · 10-core CPU, 8-core GPU | — |
 | MDHE4LL/A | MacBook Air | 13-inch · Midnight · 10-core CPU, 8-core GPU | — |
 | MDHA4LL/A | MacBook Air | 13-inch · Starlight · 10-core CPU, 8-core GPU | — |
+
+### tiktok_listing
+
+`tiktok_listing` reads TikTok Shop US product records exclusively from the
+category page's `__MODERN_ROUTER_DATA__` SSR hydration state. The category URL
+dictionary is in `common/spiders/tiktok_categories.py`; requests use
+`SCRAPEOPS_PROXY` from the repository `.env`. Product identity, prices, image,
+rating, review count, and sold count come from hydrated product objects (no
+HTML-card, JSON-LD, or API fallback).
+
+```bash
+scrapy crawl tiktok_listing -s HTTPCACHE_ENABLED=False -a category=beauty_personal_care_601450
+```
