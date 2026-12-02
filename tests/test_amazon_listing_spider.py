@@ -58,7 +58,12 @@ class AmazonListingSpiderTests(unittest.TestCase):
                     continue
                 self.assertTrue(leaf.startswith(f"{department}-"), leaf)
                 self.assertTrue(entry["node"].isdigit(), entry["node"])
-                self.assertIn(f"%2Cn%3A{entry['node']}", entry["url"])
+                expected_node_filter = (
+                    f"rh=n%3A{entry['node']}"
+                    if department == "under-ten-dollars"
+                    else f"%2Cn%3A{entry['node']}"
+                )
+                self.assertIn(expected_node_filter, entry["url"])
 
     def test_department_leaf_resolves_to_subcategory_search_url(self):
         spider = AmazonListingSpider(category="electronics-accessories-supplies")
@@ -68,6 +73,14 @@ class AmazonListingSpiderTests(unittest.TestCase):
             spider.resolve_target_url(),
             "https://www.amazon.com/s?i=electronics"
             "&rh=n%3A172282%2Cn%3A281407",
+        )
+
+    def test_under_ten_dollars_leaf_uses_its_actual_node_only(self):
+        spider = AmazonListingSpider(category="under-ten-dollars-everything-else")
+
+        self.assertEqual(
+            spider.resolve_target_url(),
+            "https://www.amazon.com/s?i=under-ten-dollars&rh=n%3A10272111",
         )
 
     def test_category_fixture_follows_shop_by_category_carousel(self):

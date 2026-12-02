@@ -2940,27 +2940,27 @@ AMAZON_CATEGORIES = {
     },
     "under-ten-dollars": {
         "under-ten-dollars-arts-crafts-sewing": {
-            "url": "https://www.amazon.com/s?i=under-ten-dollars&rh=n%3ANone%2Cn%3A2617941011",
+            "url": "https://www.amazon.com/s?i=under-ten-dollars&rh=n%3A2617941011",
             "label": "Arts, Crafts & Sewing",
             "node": "2617941011",
         },
         "under-ten-dollars-everything-else": {
-            "url": "https://www.amazon.com/s?i=under-ten-dollars&rh=n%3ANone%2Cn%3A10272111",
+            "url": "https://www.amazon.com/s?i=under-ten-dollars&rh=n%3A10272111",
             "label": "Everything Else",
             "node": "10272111",
         },
         "under-ten-dollars-grocery-gourmet-food": {
-            "url": "https://www.amazon.com/s?i=under-ten-dollars&rh=n%3ANone%2Cn%3A16310101",
+            "url": "https://www.amazon.com/s?i=under-ten-dollars&rh=n%3A16310101",
             "label": "Grocery & Gourmet Food",
             "node": "16310101",
         },
         "under-ten-dollars-handmade-products": {
-            "url": "https://www.amazon.com/s?i=under-ten-dollars&rh=n%3ANone%2Cn%3A11260432011",
+            "url": "https://www.amazon.com/s?i=under-ten-dollars&rh=n%3A11260432011",
             "label": "Handmade Products",
             "node": "11260432011",
         },
         "under-ten-dollars-magazine-subscriptions": {
-            "url": "https://www.amazon.com/s?i=under-ten-dollars&rh=n%3ANone%2Cn%3A599858",
+            "url": "https://www.amazon.com/s?i=under-ten-dollars&rh=n%3A599858",
             "label": "Magazine Subscriptions",
             "node": "599858",
         },
