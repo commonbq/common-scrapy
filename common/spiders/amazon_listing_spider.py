@@ -81,15 +81,30 @@ class AmazonListingSpider(BaseListingSpider):
                     },
                 )
 
+        # Amazon has moved result cards outside ``s-main-slot`` in some
+        # storefront layouts. The component marker is the stable part of the
+        # result-card contract, so don't require a particular ancestor.
         cards = response.css(
-            'div.s-main-slot div[data-component-type="s-search-result"][data-asin]'
+            'div[data-component-type="s-search-result"][data-asin]'
         )
 
         if not cards and not sub_categories:
             title = (response.css("title::text").get() or "").strip()
+            body_text = " ".join(response.css("body *::text").getall())
+            body_text = re.sub(r"\s+", " ", body_text).strip()
+            markers = []
+            for marker in (
+                "robot check",
+                "captcha",
+                "sorry, we just need to make sure you're not a robot",
+                "something went wrong",
+                "no results for",
+            ):
+                if marker in body_text.lower() or marker in title.lower():
+                    markers.append(marker)
             raise RuntimeError(
                 f"No Amazon listing cards found (url={response.url}, "
-                f"title={title[:120]!r})"
+                f"title={title[:120]!r}, response_markers={markers!r})"
             )
 
         for card in cards:

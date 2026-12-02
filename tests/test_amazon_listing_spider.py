@@ -127,6 +127,42 @@ class AmazonListingSpiderTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "No Amazon listing cards"):
             list(spider.parse(response))
 
+    def test_listing_cards_are_not_tied_to_main_slot_wrapper(self):
+        url = "https://www.amazon.com/s?i=electronics"
+        request = Request(url=url, meta={"page": 1, "category": "electronics"})
+        response = HtmlResponse(
+            url=url,
+            body=b'''<html><head><title>Results</title></head><body>
+              <div data-component-type="s-search-result" data-asin="B012345678">
+                <h2><a href="/dp/B012345678"><span>Test product</span></a></h2>
+              </div>
+            </body></html>''',
+            encoding="utf-8",
+            request=request,
+        )
+
+        spider = AmazonListingSpider(category="electronics", max_pages=1)
+        outputs = list(spider.parse(response))
+
+        items = [output for output in outputs if isinstance(output, dict)]
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["asin"], "B012345678")
+        self.assertEqual(items[0]["title"], "Test product")
+
+    def test_no_card_error_identifies_challenge_response(self):
+        url = "https://www.amazon.com/s?i=electronics"
+        request = Request(url=url, meta={"page": 1, "category": "electronics"})
+        response = HtmlResponse(
+            url=url,
+            body=b"<html><title>Robot Check</title><body>Captcha</body></html>",
+            encoding="utf-8",
+            request=request,
+        )
+
+        spider = AmazonListingSpider(category="electronics")
+        with self.assertRaisesRegex(RuntimeError, "response_markers=.*robot check.*captcha"):
+            list(spider.parse(response))
+
     def test_category_urls_are_canonicalized_by_node(self):
         tracked_url = (
             "https://www.amazon.com/b/home-products?node=1057792"
