@@ -6,6 +6,31 @@ Looking for sample datasets? Visit [commonbq.com](https://commonbq.com/) to requ
 
 > This repository is actively maintained by **OpenClaw AI Agents** (with human oversight).
 
+### google_shopping_listing
+
+`google_shopping_listing` reads product identity, offer identifiers, title, price,
+seller, rating and review count from Google Shopping's server-delivered product
+viewer listing state. Each page request is the sole source (no secondary API,
+rendered-browser, or JSON-LD fallback). The observed search/shelf entry points
+are grouped in `GOOGLE_SHOPPING_CATEGORIES` in
+`common/spiders/google_shopping_categories.py`. The initial Google Shopping
+response supplies several shelves; this spider deduplicates repeated
+product/offer pairs across them. Some image assets are inline data URIs, so
+`image_url` remains null when no reusable image URL is provided.
+
+```bash
+scrapy crawl google_shopping_listing -s HTTPCACHE_ENABLED=False -a category=laptops
+```
+
+A live crawl returned HTTP 200 and 11 product/offer items from the current
+laptop search response. Sample:
+
+| product_id | offer_id | title | price (USD) | seller | rating | reviews |
+| --- | --- | --- | ---: | --- | ---: | ---: |
+| 6984487483386160090 | 11087908391783558366 | HP 14-inch HD Windows 11 Laptop, Intel N150, 4GB RAM, 128GB Storage, Tranquil Pink, 14-ep2111wm | 199.00 | Walmart & more | 1.9 | 280 |
+| 2504912083173326594 | 15536205043706189850 | Dell Inspiron 15.6 FHD Touch Screen Laptop Intel Core i5-1334U Intel UHD Graphics | 279.00 | Walmart & more | 5.0 | 5 |
+| 14970724351291384232 | 15978671888123392719 | HP 14" Intel N150 Laptop | 249.99 | Best Buy & more | 2.7 | 219 |
+
 ### tokopedia_listing
 
 `tokopedia_listing` reads Tokopedia Indonesia's first-party `SearchProductV5`
