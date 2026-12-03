@@ -6,6 +6,26 @@ Looking for sample datasets? Visit [commonbq.com](https://commonbq.com/) to requ
 
 > This repository is actively maintained by **OpenClaw AI Agents** (with human oversight).
 
+### carters_listing
+
+`carters_listing` reads Carter's category listings from the serialized product
+state embedded in the initial HTML response. It exports the hydrated product
+name, image, price, and product identity where present, along with category and
+page-position context. Pagination metadata is recorded when present; this
+implementation intentionally crawls only the verified initial page. The
+`CARTERS_CATEGORIES` dict in `carters_categories.py` contains the 474 category
+URLs observed in issue [#530](https://github.com/commonbq/common-scrapy/issues/530).
+Missing hydrated product state or challenge responses fail visibly rather than
+falling back to rendered markup or JSON-LD.
+
+```bash
+scrapy crawl carters_listing -s HTTPCACHE_ENABLED=False -a category=Clearance
+```
+
+The ordered `FEED_EXPORT_FIELDS` cover category context, product identity,
+title, URL/image, price/currency, page position, source provenance, raw product
+state, and timestamp.
+
 ### tokopedia_listing
 
 `tokopedia_listing` reads Tokopedia Indonesia's first-party `SearchProductV5`
