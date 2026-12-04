@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+from html import unescape
 import re
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
 import scrapy
+from parsel import Selector
 
 from common.spiders.amazon_categories import AMAZON_CATEGORIES
 from common.spiders.base_listing_spider import BaseListingSpider
@@ -85,6 +87,18 @@ class AmazonListingSpider(BaseListingSpider):
             'div.s-main-slot div[data-component-type="s-search-result"][data-asin]'
         )
 
+        if not cards:
+            # Amazon's newer CardsClient response embeds each product card as
+            # escaped HTML in raw-html[data-payload]. Decode the payload so
+            # the rest of the field extraction can use normal CSS selectors.
+            cards = [
+                Selector(text=unescape(payload), type="html")
+                for payload in response.css(
+                    'div[class*="_octopus-search-result-card_style_apbSearchResultItem"] '
+                    'raw-html[data-payload]::attr(data-payload)'
+                ).getall()
+            ]
+
         if not cards and not sub_categories:
             title = (response.css("title::text").get() or "").strip()
             raise RuntimeError(
@@ -94,6 +108,15 @@ class AmazonListingSpider(BaseListingSpider):
 
         for card in cards:
             asin = (card.attrib.get("data-asin") or "").strip()
+            if not asin:
+                item_id = (
+                    card.css(
+                        '[data-csa-c-item-id^="amzn1.asin."]::attr(data-csa-c-item-id)'
+                    ).get()
+                    or ""
+                ).strip()
+                asin_match = re.match(r"^amzn1\.asin\.([A-Z0-9]{10})$", item_id)
+                asin = asin_match.group(1) if asin_match else ""
             if not asin:
                 continue
 
