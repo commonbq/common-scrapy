@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import unittest
 from collections.abc import Mapping
+from html import escape
 from pathlib import Path
 
 from scrapy.http import HtmlResponse, Request
@@ -113,6 +114,36 @@ class AmazonListingSpiderTests(unittest.TestCase):
         spider = AmazonListingSpider(category="garden")
         with self.assertRaisesRegex(RuntimeError, "No Amazon listing cards"):
             list(spider.parse(response))
+
+    def test_cards_client_payload_extracts_standalone_asins(self):
+        payloads = (
+            '<span data-csa-c-item-id="amzn1.asin.B00000DMF5">'
+            '<a href="/dp/B00000DMF5"><h2><span>Board game</span></h2></a>'
+            '</span>',
+            '<span data-csa-c-item-id="amzn1.asin.B07GKVBQDG:amzn1.promotion.X">'
+            '<a href="/dp/B07GKVBQDG"><h2><span>Promotion</span></h2></a>'
+            '</span>',
+        )
+        body = (
+            '<div class="_octopus-search-result-card_style_apbSearchResultItem__x">'
+            + "".join(
+                f'<raw-html data-payload="{escape(payload)}"></raw-html>'
+                for payload in payloads
+            )
+            + "</div>"
+        ).encode()
+        url = "https://www.amazon.com/s?k=board+game"
+        response = HtmlResponse(
+            url=url,
+            body=body,
+            encoding="utf-8",
+            request=Request(url=url, meta={"page": 1, "category": "toys"}),
+        )
+
+        outputs = list(AmazonListingSpider(category="toys", max_pages=1).parse(response))
+        items = [output for output in outputs if isinstance(output, dict)]
+
+        self.assertEqual([item["asin"] for item in items], ["B00000DMF5"])
 
     def test_category_urls_are_canonicalized_by_node(self):
         tracked_url = (
