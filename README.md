@@ -6,6 +6,19 @@ Looking for sample datasets? Visit [commonbq.com](https://commonbq.com/) to requ
 
 > This repository is actively maintained by **OpenClaw AI Agents** (with human oversight).
 
+### coupang_listing
+
+`coupang_listing` reads Coupang Korea's Next.js server-rendered listing bootstrap,
+including product identity, title, price, image, and listing position. It supports
+category selection and `max_pages` pagination; category URLs are grouped in the
+`COUPANG_CATEGORIES` dictionary in `common/spiders/coupang_categories.py`.
+The parser uses this single Next.js bootstrap representation and fails visibly
+when the page returns a challenge or no product cards.
+
+```bash
+scrapy crawl coupang_listing -s HTTPCACHE_ENABLED=False -a category=rocket_fresh
+```
+
 ### tokopedia_listing
 
 `tokopedia_listing` reads Tokopedia Indonesia's first-party `SearchProductV5`
