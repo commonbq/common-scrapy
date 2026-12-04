@@ -88,6 +88,7 @@ class GamestopListingSpider(BaseListingSpider):
             "product_platform",
             "short_description",
             "page",
+            "position",
             "category_url",
             "source",
             "raw",
@@ -304,7 +305,14 @@ class GamestopListingSpider(BaseListingSpider):
         emitted = 0
         if products:
             for product in products.values():
-                item = self._product_item(product, category_url, category, page)
+                item_id = str(product.get("id") or "").strip()
+                pids = response.meta.get("pids") or []
+                position = (
+                    int(response.meta.get("grid_start") or 0) + pids.index(item_id) + 1
+                    if item_id in pids
+                    else None
+                )
+                item = self._product_item(product, category_url, category, page, position)
                 if item is None:
                     continue
                 if item["item_id"] in self._seen_ids:
@@ -445,6 +453,7 @@ class GamestopListingSpider(BaseListingSpider):
         category_url: str,
         category: str | None,
         page: int,
+        position: int | None,
     ) -> dict[str, Any] | None:
         item_id = str(product.get("id") or "").strip()
         if not item_id:
@@ -487,9 +496,11 @@ class GamestopListingSpider(BaseListingSpider):
             "product_platform": product.get("productPlatform") or None,
             "short_description": product.get("shortDescription") or None,
             "page": page,
+            "position": position,
             "category_url": category_url,
             "source": "gamestop_tile_json",
             "raw": product,
+            "timestamp": self.get_timestamp(),
         }
 
     @staticmethod
