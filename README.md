@@ -3397,6 +3397,8 @@ Verified live runs (`HTTPCACHE_ENABLED=False`):
 
 ### gamestop_listing
 
+Implements the GameStop US listing requested in [issue #413](https://github.com/commonbq/common-scrapy/issues/413).
+
 GameStop runs on Salesforce Commerce Cloud (Demandware) behind a Constructor.io
 "hybrid" browse front end. The PLP HTML does **not** contain product data: the
 server renders empty tile shells that carry only a `data-pid`, and `main.js`
@@ -3457,7 +3459,7 @@ The export contract is ordered as:
 `price`, `list_price`, `pro_price`, `price_min`, `price_max`, `currency`,
 `availability`, `is_digital_product`, `badge`, `rating`, `reviews_count`,
 `market_price`, `release_date`, `product_platform`, `short_description`, `page`,
-`category_url`, `source`, and `raw`.
+`position`, `category_url`, `source`, `raw`, and `timestamp`.
 
 ```json
 {
@@ -3484,9 +3486,11 @@ The export contract is ordered as:
   "product_platform": null,
   "short_description": null,
   "page": 1,
+  "position": 1,
   "category_url": "https://www.gamestop.com/consoles-hardware",
   "source": "gamestop_tile_json",
-  "raw": { "id": "106429", "name": "...", "price": { "base": "139.99", "sale": null, "pro": "132.99" } }
+  "raw": { "id": "106429", "name": "...", "price": { "base": "139.99", "sale": null, "pro": "132.99" } },
+  "timestamp": "2026-12-04T18:50:59.213123"
 }
 ```
 
