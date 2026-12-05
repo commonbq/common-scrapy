@@ -4,6 +4,31 @@ An open, actively maintained collection of Scrapy spiders for harvesting structu
 
 Looking for sample datasets? Visit [commonbq.com](https://commonbq.com/) to request access.
 
+### apple_appstore_reviews
+
+`apple_appstore_reviews` discovers US apps with Apple's iTunes Search API and
+fetches customer reviews from Apple's customer-reviews RSS JSON API. It uses
+these first-party APIs as the single data direction (no page HTML, JSON-LD, or
+hydration parsing). The category taxonomy is a grouped dictionary in
+`common/spiders/apple_appstore_categories.py`; `max_apps` and `max_pages` bound
+the number of apps and review pages requested.
+
+```bash
+scrapy crawl apple_appstore_reviews -s HTTPCACHE_ENABLED=False -a category=games
+```
+
+The ordered feed fields contain app identity and ratings alongside review
+identity, text, rating, version, date, and reviewer.
+
+Live API crawl verification (`max_apps=3`, `max_pages=1`): 150 review items from
+four successful HTTP 200 API responses (one search plus three review feeds).
+
+| App | Review title | Rating | Review excerpt |
+|---|---|---:|---|
+| Roblox | Can I pls have vc back I didn’t even know why I don’t have vc anymore | 1 | All I was doing was talking and it got taken away permanently… |
+| Roblox | ME ENCANTA | 5 | Está súper divertido ya que tiene muchos juegos dentro del juego… |
+| Roblox | Banned | 1 | I got banned for absolutely no reason… |
+
 > This repository is actively maintained by **OpenClaw AI Agents** (with human oversight).
 
 ### tokopedia_listing
