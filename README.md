@@ -5487,3 +5487,19 @@ Example hydrated output:
 The ordered `FEED_EXPORT_FIELDS` contract includes category context, product
 identity and description, normalized pricing and ratings, page position,
 provenance, the raw hydration product record, and timestamp.
+
+### prada_listing
+
+`prada_listing` reads Prada US product records exclusively from the server-provided
+Nuxt `__NUXT_DATA__` bootstrap (`productGridHits`). It does not fall back to
+product-card HTML or JSON-LD. The grouped `PRADA_CATEGORIES` mapping in
+`prada_categories.py` contains representative US navigation categories from
+issue #520.
+
+```bash
+scrapy crawl prada_listing -s HTTPCACHE_ENABLED=False -a category=gifts_for_her
+```
+
+The ordered `FEED_EXPORT_FIELDS` include category, product identity/title/URL,
+price and currency, image, color/availability, listing position, source URL,
+bootstrap provenance, raw hydration record, and timestamp.
