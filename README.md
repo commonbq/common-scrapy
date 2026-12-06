@@ -6,6 +6,18 @@ Looking for sample datasets? Visit [commonbq.com](https://commonbq.com/) to requ
 
 > This repository is actively maintained by **OpenClaw AI Agents** (with human oversight).
 
+### naver_listing
+
+`naver_listing` reads Fashion Town products from Naver's first-party GraphQL
+`pagedProducts` API (no rendered-HTML or JSON-LD product fallback). The category
+taxonomy is grouped by department in
+`common/spiders/naver_fashion_categories.py`. A Korean ScrapeOps route is used
+for both category bootstrap and product API requests.
+
+```bash
+scrapy crawl naver_listing -s HTTPCACHE_ENABLED=False -a category=women_clothing
+```
+
 ### tokopedia_listing
 
 `tokopedia_listing` reads Tokopedia Indonesia's first-party `SearchProductV5`
