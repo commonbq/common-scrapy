@@ -6,6 +6,27 @@ Looking for sample datasets? Visit [commonbq.com](https://commonbq.com/) to requ
 
 > This repository is actively maintained by **OpenClaw AI Agents** (with human oversight).
 
+### samsclub_listing
+
+`samsclub_listing` extracts products exclusively from Sam's Club's Next.js
+`__NEXT_DATA__` hydrated listing state (no rendered-card, JSON-LD, or API
+fallback). The grouped category inventory is in
+`common/spiders/samsclub_categories.py`; pagination follows the hydrated
+`paginationV2.maxPage` and the page query parameter. Product rows include
+Sam's Club IDs, title, price, image, URL, product type, and availability.
+
+```bash
+scrapy crawl samsclub_listing -s HTTPCACHE_ENABLED=False -a category=beauty
+```
+
+Live smoke output (26 products):
+
+| item_id | title | price (USD) | availability |
+|---|---|---:|---|
+| 4T5BYOCJAX43 | Braun Series 7 7189cc Electric Razor Shaver Kit for Men | 109.98 | In stock |
+| 5N43MYSPC4QV | Dyson Supersonic Origin Hair Dryer | 279.98 | In stock |
+| 38SRYE62CYEB | Crest 3D Whitestrips Professional Effects & Supreme Bright Whitening Kit | 34.98 | In stock |
+
 ### tokopedia_listing
 
 `tokopedia_listing` reads Tokopedia Indonesia's first-party `SearchProductV5`
