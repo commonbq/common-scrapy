@@ -6,6 +6,27 @@ Looking for sample datasets? Visit [commonbq.com](https://commonbq.com/) to requ
 
 > This repository is actively maintained by **OpenClaw AI Agents** (with human oversight).
 
+### instacart_listing
+
+`instacart_listing` reads product records only from Instacart's URL-encoded
+`node-apollo-state` Apollo cache and follows each selected collection's ordered
+`itemIds` to the matching hydrated item records. Its category mapping is a
+grouped dictionary in `common/spiders/instacart_categories.py`. The configured
+`SCRAPEOPS_PROXY` in `.env` is required. The current collection hydration does
+not include product prices, so `price` is exported as null rather than inferred
+from rendered markup or another data source.
+
+```bash
+scrapy crawl instacart_listing -s HTTPCACHE_ENABLED=False -a category=deals
+```
+
+Verified live sample (2 linked products):
+
+| product_id | title | size | retailer_id | store_id | price (USD) |
+|---|---|---|---:|---:|---:|
+| 2748189 | Banana | 1 each | 39 | 2572 | — |
+| 17609923 | Onion | 2 lb | 39 | 2572 | — |
+
 ### tokopedia_listing
 
 `tokopedia_listing` reads Tokopedia Indonesia's first-party `SearchProductV5`
