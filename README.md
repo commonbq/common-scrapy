@@ -4,6 +4,20 @@ An open, actively maintained collection of Scrapy spiders for harvesting structu
 
 Looking for sample datasets? Visit [commonbq.com](https://commonbq.com/) to request access.
 
+### linkedin_jobs
+
+`linkedin_jobs` reads public job-search result cards from LinkedIn's
+server-rendered listings, retaining the posting ID, title, company, location,
+posting date, employment type when shown, category, and listing page. It uses a
+single rendered-listing extraction path (no JSON-LD or API fallback). The
+Springfield, MA category URL snapshot is a flat dictionary in
+`common/spiders/linkedin_jobs_categories.py`; `max_pages` bounds offset
+pagination (25 listings per page).
+
+```bash
+scrapy crawl linkedin_jobs -s HTTPCACHE_ENABLED=False -a category=engineering
+```
+
 > This repository is actively maintained by **OpenClaw AI Agents** (with human oversight).
 
 ### tokopedia_listing
