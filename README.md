@@ -19,6 +19,31 @@ no HTML, JSON-LD, or bootstrap-product fallback).
 scrapy crawl tokopedia_listing -s HTTPCACHE_ENABLED=False -a category=sepatu-pria
 ```
 
+### balenciaga_listing
+
+`balenciaga_listing` exports product fields from the product records embedded in
+Balenciaga US listing tiles (`data-gtmproduct`) as a single bootstrap source; it
+does not use JSON-LD or a separate product API. The category inventory is a
+grouped dictionary in `common/spiders/balenciaga_categories.py`. Requests use
+`SCRAPEOPS_PROXY` from the repository `.env` file. Set `max_pages` to follow the
+listing's `Show-UpdateGrid` load-more URL.
+
+```bash
+scrapy crawl balenciaga_listing -s HTTPCACHE_ENABLED=False -a category=bags_all
+```
+
+The ordered feed fields preserve item identity, price, canonical URL, image,
+brand, color, availability, category, page/position, source, and the original
+bootstrap record in `raw`.
+
+Live first-page crawl sample (13 products, HTTP 200):
+
+| item_id | title | price (USD) | color | availability |
+|---|---|---:|---|---|
+| A00GNE2ACZG1021 | rodeo ultralight handbag large | 4590 | black/brown | instock |
+| A00GNE2ACZG3597 | rodeo ultralight handbag large | 4590 | khaki/stone beige | instock |
+| A00GNE2ACZG7097 | rodeo ultralight handbag large | 4590 | lemonade/stone beige | instock |
+
 ### mango_listing
 
 `mango_listing` extracts product identity, name, URL, color and image from the
