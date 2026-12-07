@@ -91,6 +91,19 @@ scrapy crawl fivebelow_listing -a category=new-and-now -a max_pages=2 \
   -s HTTPCACHE_ENABLED=False -O fivebelow.jsonl
 ```
 
+### dsw_listing
+
+`dsw_listing` requests DSW's Reflektion-backed v3 page API for product rows and
+uses the category URI for taxonomy context and page-number pagination. It does
+not parse the Angular shell, rendered HTML, or JSON-LD. Its grouped category
+dictionary contains 2,439 canonical URLs captured from DSW's category sitemap
+and is defined in `common/spiders/dsw_categories.py`.
+
+```bash
+scrapy crawl dsw_listing -a category=accessories \
+  -s HTTPCACHE_ENABLED=False -O dsw.jsonl
+```
+
 ### westelm_listing
 
 `westelm_listing` reads West Elm's current Constructor key from the category
