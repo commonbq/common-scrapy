@@ -4,6 +4,20 @@ An open, actively maintained collection of Scrapy spiders for harvesting structu
 
 Looking for sample datasets? Visit [commonbq.com](https://commonbq.com/) to request access.
 
+### glassdoor_listing
+
+`glassdoor_listing` extracts Glassdoor US job postings exclusively from the
+category page's Next.js React Flight bootstrap. Its category dictionary is
+grouped under `Popular Jobs` in `common/spiders/glassdoor_categories.py`.
+Use a job-title category such as `Registered Nurse`:
+
+```bash
+scrapy crawl glassdoor_listing -s HTTPCACHE_ENABLED=False -a 'category=Registered Nurse'
+```
+
+The spider exports job identity, title, employer, location, compensation,
+posting URL, category context, and the source record in `raw`.
+
 > This repository is actively maintained by **OpenClaw AI Agents** (with human oversight).
 
 ### tokopedia_listing
