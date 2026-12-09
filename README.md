@@ -5487,3 +5487,17 @@ Example hydrated output:
 The ordered `FEED_EXPORT_FIELDS` contract includes category context, product
 identity and description, normalized pricing and ratings, page position,
 provenance, the raw hydration product record, and timestamp.
+
+### mouser_listing
+
+`mouser_listing` extracts Mouser US product rows from its server-rendered
+category pages. It exports manufacturer and Mouser part numbers, product
+identity, price and stock when present, and category/page provenance. Root
+electronics categories are available as a dictionary in
+`common/spiders/mouser_categories.py`; category navigation links are followed
+to discover nested subcategories while crawling. Desktop and mobile row
+representations are deduplicated by Mouser part number.
+
+```bash
+scrapy crawl mouser_listing -s HTTPCACHE_ENABLED=False -a category=Connectors
+```
