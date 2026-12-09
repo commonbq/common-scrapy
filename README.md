@@ -6,6 +6,31 @@ Looking for sample datasets? Visit [commonbq.com](https://commonbq.com/) to requ
 
 > This repository is actively maintained by **OpenClaw AI Agents** (with human oversight).
 
+### lego_listing
+
+`lego_listing` reads product records and prices only from LEGO US's Next.js
+`__NEXT_DATA__` Apollo cache, following normalized product and variant references.
+It does not scrape rendered product cards or use an API/JSON-LD fallback. Its
+category inventory is a grouped dictionary in
+`common/spiders/lego_categories.py`; pagination follows the hydrated
+`nextPage` state using the category page parameter.
+
+```bash
+scrapy crawl lego_listing -s HTTPCACHE_ENABLED=False -a category=new-sets-and-products
+```
+
+The spider exports an ordered `FEED_EXPORT_FIELDS` contract for category,
+product code, title, canonical URL, image, price/currency, page/position, and
+the source bootstrap product record in `raw`. The project proxy middleware
+uses the configured proxy. Sample output from a live first-page crawl (19
+products):
+
+| item_id | title | price (USD) |
+|---|---|---:|
+| 21375 | Godzilla | 449.99 |
+| 75457 | Executor Super Star Destroyer™ | 799.99 |
+| 11390 | Dragon Ball: Shenron & Goku | 179.99 |
+
 ### tokopedia_listing
 
 `tokopedia_listing` reads Tokopedia Indonesia's first-party `SearchProductV5`
