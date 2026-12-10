@@ -6,6 +6,18 @@ Looking for sample datasets? Visit [commonbq.com](https://commonbq.com/) to requ
 
 > This repository is actively maintained by **OpenClaw AI Agents** (with human oversight).
 
+### toysrus_listing
+
+`toysrus_listing` reads Toys“R”Us collection products from Shopify’s first-party
+`/collections/{handle}/products.json` API. It uses one data source, paginates
+API results, and exports product identifiers, variant SKU/price, vendor, type,
+image, and raw product records. The 244 collection categories are in
+`common/spiders/toysrus_categories.py`.
+
+```bash
+scrapy crawl toysrus_listing -s HTTPCACHE_ENABLED=False -a category=shop-by-age
+```
+
 ### samsclub_listing
 
 `samsclub_listing` reads Sam's Club US product records from the listing's
