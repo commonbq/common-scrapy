@@ -20,12 +20,34 @@ class DunelmListingSpider(BaseListingSpider):
         "HTTPERROR_ALLOW_ALL": True,
         "DOWNLOAD_DELAY": 0.25,
         "FEED_EXPORT_FIELDS": [
-            "category", "item_id", "title", "brand", "url", "image",
-            "price", "price_min", "price_max", "was_price_min", "was_price_max",
-            "currency", "rating", "reviews_count", "colors", "taxonomy",
-            "primary_web_category", "sku_ids", "sku_count",
-            "click_and_collect_eligible", "is_bundle", "sticker", "page",
-            "listing_url", "inventory_total", "total_pages", "source", "raw",
+            "category",
+            "item_id",
+            "title",
+            "brand",
+            "url",
+            "image",
+            "price",
+            "price_min",
+            "price_max",
+            "was_price_min",
+            "was_price_max",
+            "currency",
+            "rating",
+            "reviews_count",
+            "colors",
+            "taxonomy",
+            "primary_web_category",
+            "sku_ids",
+            "sku_count",
+            "click_and_collect_eligible",
+            "is_bundle",
+            "sticker",
+            "page",
+            "listing_url",
+            "inventory_total",
+            "total_pages",
+            "source",
+            "raw",
             "timestamp",
         ],
     }
@@ -45,17 +67,24 @@ class DunelmListingSpider(BaseListingSpider):
         if not products and page == 1 and response.meta.get("discovery_depth", 0) < 2:
             leaf_url = self._first_leaf_url(response)
             if leaf_url:
-                self.logger.info("No product bootstrap; following leaf PLP %s", leaf_url)
+                self.logger.info(
+                    "No product bootstrap; following leaf PLP %s", leaf_url
+                )
                 yield scrapy.Request(
                     leaf_url,
                     callback=self.parse_listing,
-                    meta={"page": 1, "discovery_depth": response.meta["discovery_depth"] + 1},
+                    meta={
+                        "page": 1,
+                        "discovery_depth": response.meta["discovery_depth"] + 1,
+                    },
                 )
                 return
 
         if not products:
             if page == 1:
-                raise RuntimeError(f"Dunelm bootstrap contained no products: {response.url}")
+                raise RuntimeError(
+                    f"Dunelm bootstrap contained no products: {response.url}"
+                )
             return
 
         result = search.get("res") or {}
@@ -65,7 +94,9 @@ class DunelmListingSpider(BaseListingSpider):
         }
         ordered_products = sorted(
             products.values(),
-            key=lambda product: hit_order.get(str(product.get("id")), (len(products), ""))[0],
+            key=lambda product: hit_order.get(
+                str(product.get("id")), (len(products), "")
+            )[0],
         )
         for product in ordered_products:
             relevant_sku = hit_order.get(str(product.get("id")), (0, ""))[1]
@@ -89,12 +120,91 @@ class DunelmListingSpider(BaseListingSpider):
     @staticmethod
     def _extract_state(response) -> dict:
         text = response.css("#ssr-state-data::text").get()
+        if text:
+            try:
+                return json.loads(text)
+            except json.JSONDecodeError:
+                return {}
+
+        text = response.css("#shell-ssr-data::text").get()
         if not text:
             return {}
         try:
-            return json.loads(text)
+            shell = json.loads(text)
         except json.JSONDecodeError:
             return {}
+        return DunelmListingSpider._normalise_shell_state(shell)
+
+    @staticmethod
+    def _normalise_shell_state(shell: dict) -> dict:
+        """Adapt the current shell SSR payload to the legacy product shape."""
+        queries = (shell.get("state") or {}).get("queries") or []
+        product_data = next(
+            (
+                query.get("state", {}).get("data")
+                for query in queries
+                if isinstance(query.get("state", {}).get("data"), dict)
+                and "products" in query["state"]["data"]
+            ),
+            {},
+        )
+        products = {}
+        for entry in product_data.get("products") or []:
+            product_id = entry.get("productId")
+            if not product_id:
+                continue
+            price = entry.get("price") or {}
+            reviews = entry.get("reviews") or {}
+            products[str(product_id)] = {
+                "id": product_id,
+                "name": entry.get("name"),
+                "productUrl": str(entry.get("url") or "").lstrip("/"),
+                "priceRange": price.get("range") or {},
+                "rating": reviews.get("avgRating"),
+                "totalReviewCount": reviews.get("total"),
+                "colors": entry.get("colours") or [],
+                "category": (
+                    [{"label": entry["primaryCategory"]}]
+                    if entry.get("primaryCategory")
+                    else []
+                ),
+                "primaryWebCategory": entry.get("primaryCategory"),
+                "sticker": entry.get("sticker"),
+                "isBundle": entry.get("isM2M"),
+                "skus": [
+                    {
+                        "id": entry.get("skuId"),
+                        "price": {"current": price.get("now")},
+                        "media": {"image": entry.get("images") or []},
+                        "skuCount": entry.get("skuCount"),
+                        "totalReviewCount": reviews.get("total"),
+                    }
+                ],
+            }
+        return {
+            "reduxState": {
+                "config": shell.get("config") or {},
+                "product": {"partialProductById": products},
+                "searchProduct": {
+                    "results": [
+                        {
+                            "res": {
+                                "hits": [
+                                    {
+                                        "productId": entry.get("productId"),
+                                        "mostRelevantSkuId": entry.get("skuId"),
+                                    }
+                                    for entry in product_data.get("products") or []
+                                    if entry.get("productId")
+                                ],
+                                "nbHits": product_data.get("totalProducts"),
+                                "nbPages": product_data.get("totalPages"),
+                            }
+                        }
+                    ]
+                },
+            }
+        }
 
     @staticmethod
     def _products_and_search(state: dict) -> tuple[dict, dict]:
@@ -112,7 +222,11 @@ class DunelmListingSpider(BaseListingSpider):
             path = urlparse(url).path
             if path.startswith(root_path) and path.rstrip("/") != root_path.rstrip("/"):
                 candidates.add(url)
-        return min(candidates, key=lambda url: (urlparse(url).path.count("/"), len(url))) if candidates else None
+        return (
+            min(candidates, key=lambda url: (urlparse(url).path.count("/"), len(url)))
+            if candidates
+            else None
+        )
 
     def _item_from_product(
         self, product, *, relevant_sku_id, state, page, listing_url, search_result
@@ -129,23 +243,34 @@ class DunelmListingSpider(BaseListingSpider):
             ((state.get("reduxState") or {}).get("config") or {}).get("imagesCDNUrl")
             or "https://images.dunelm.com"
         ).rstrip("/")
-        taxonomy = [entry.get("label") for entry in product.get("category") or [] if entry.get("label")]
+        taxonomy = [
+            entry.get("label")
+            for entry in product.get("category") or []
+            if entry.get("label")
+        ]
         product_slug = str(product.get("productUrl") or "").lstrip("/")
         return {
             "category": self.category,
             "item_id": str(product.get("id") or ""),
             "title": product.get("name"),
             "brand": product.get("brand"),
-            "url": f"https://www.dunelm.com/product/{product_slug}" if product_slug else None,
+            "url": (
+                f"https://www.dunelm.com/product/{product_slug}"
+                if product_slug
+                else None
+            ),
             "image": f"{image_cdn}/{image_name}" if image_name else None,
-            "price": current_price if current_price is not None else price_range.get("min"),
+            "price": (
+                current_price if current_price is not None else price_range.get("min")
+            ),
             "price_min": price_range.get("min"),
             "price_max": price_range.get("max"),
             "was_price_min": price_range.get("wasMin"),
             "was_price_max": price_range.get("wasMax"),
             "currency": "GBP",
             "rating": product.get("rating"),
-            "reviews_count": product.get("totalReviewCount") or sku.get("totalReviewCount"),
+            "reviews_count": product.get("totalReviewCount")
+            or sku.get("totalReviewCount"),
             "colors": product.get("colors") or [],
             "taxonomy": taxonomy,
             "primary_web_category": product.get("primaryWebCategory"),
