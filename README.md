@@ -6,6 +6,35 @@ Looking for sample datasets? Visit [commonbq.com](https://commonbq.com/) to requ
 
 > This repository is actively maintained by **OpenClaw AI Agents** (with human oversight).
 
+### toysrus_listing
+
+`toysrus_listing` reads Toys“R”Us collection products from Shopify’s first-party
+`/collections/{handle}/products.json` API. It uses one data source, paginates
+API results, and exports product identifiers, variant SKU/price, vendor, type,
+image, and raw product records. The 244 collection categories are in
+`common/spiders/toysrus_categories.py`.
+
+```bash
+scrapy crawl toysrus_listing -s HTTPCACHE_ENABLED=False -a category=shop-by-age
+```
+
+### samsclub_listing
+
+`samsclub_listing` reads Sam's Club US product records from the listing's
+Next.js `__NEXT_DATA__` bootstrap (`initialData.searchResult.itemStacks`). It
+does not fall back to rendered cards or another data source. Categories are a
+grouped dictionary in `common/spiders/samsclub_categories.py`.
+
+```bash
+scrapy crawl samsclub_listing -s HTTPCACHE_ENABLED=False -a category=grocery-household
+```
+
+The ordered `FEED_EXPORT_FIELDS` contract includes Sam's Club identifiers,
+title, brand/type, canonical URL, image, pricing and savings, rating/review
+count, availability, category context, page/position, source URL, raw bootstrap
+record, and timestamp. Pagination uses bootstrap total and page-size values.
+The project proxy middleware uses the configured proxy.
+
 ### tokopedia_listing
 
 `tokopedia_listing` reads Tokopedia Indonesia's first-party `SearchProductV5`
