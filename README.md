@@ -4,6 +4,16 @@ An open, actively maintained collection of Scrapy spiders for harvesting structu
 
 Looking for sample datasets? Visit [commonbq.com](https://commonbq.com/) to request access.
 
+### crunchbase_listing
+
+`crunchbase_listing` extracts organization records from the server-rendered
+Crunchbase listing links (one bounded page by default; no API or JSON-LD
+fallback). The category URLs are in `common/spiders/crunchbase_categories.py`.
+
+```bash
+scrapy crawl crunchbase_listing -s HTTPCACHE_ENABLED=False -a category=agentic-ai
+```
+
 > This repository is actively maintained by **OpenClaw AI Agents** (with human oversight).
 
 ### tokopedia_listing
