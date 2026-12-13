@@ -4383,6 +4383,26 @@ Currency comes from the returned price text and is never inferred from locale.
 scrapy crawl klook_listing -a category=japan -s HTTPCACHE_ENABLED=False -O klook.jsonl
 ```
 
+### oldnavy_listing
+
+`oldnavy_listing` extracts Old Navy product records exclusively from the
+server-rendered `[data-testid="plp_product-card"]` markup. The category inventory
+in `common/spiders/oldnavy_categories.py` is a grouped dictionary of 65 category
+IDs from the primary navigation. Each output row includes product ID, title,
+canonical URL, image, price, and category position. The captured listing exposes
+30 initial products; pagination is not synthesized because a stable continuation
+route was not verified. See [issue #477](https://github.com/commonbq/common-scrapy/issues/477).
+
+```bash
+scrapy crawl oldnavy_listing -s HTTPCACHE_ENABLED=False -a category=1185233
+```
+
+Live smoke result:
+
+| Category | HTTP result | Items | Sample item |
+|---|---:|---:|---|
+| `1185233` (Women) | 200 (after redirect) | 30 | `732283002` — Mid-Rise Wow Boyfriend Straight Jeans — $15.00 |
+
 ### iherb_listing
 
 `iherb_listing` uses one data direction: the first-party iHerb catalog JSON API.
