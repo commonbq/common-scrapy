@@ -5487,3 +5487,13 @@ Example hydrated output:
 The ordered `FEED_EXPORT_FIELDS` contract includes category context, product
 identity and description, normalized pricing and ratings, page position,
 provenance, the raw hydration product record, and timestamp.
+
+### Temu product listings
+
+`temu_listing` retrieves category products from Temu's first-party `search_activation` API and paginates the API results. Its 587 sitemap-derived categories are in `common/spiders/temu_categories.py`.
+
+```bash
+scrapy crawl temu_listing -a category='Arts, Crafts & Sewing' -s HTTPCACHE_ENABLED=False
+```
+
+The category API is session-initialized by first visiting its category page; requests use the project's configured ScrapeOps proxy.
