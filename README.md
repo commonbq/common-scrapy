@@ -415,6 +415,7 @@ Working spiders running daily in production:
 | [`rent_listing`](#rent_listing) | Active | bootstrap | ScrapeOps US proxy | Rent.com apartment listings from authoritative server-rendered Next.js `__NEXT_DATA__`, with `/page-N` pagination and no fallback. | 30/page | 51 state groups / 18,077 city markets (grouped mapping) from the first-party sitemap | `{"category":"los-angeles-ca","item_id":"lc6732384","title":"El Conquistador","price_min":1664,"source":"rent_next_data"...}` |
 | [`apartments_listing`](#apartments_listing) | Experimental | bootstrap | ScrapeOps US proxy | Apartments.com rental map inventory from authoritative server-rendered `window.aptsState`; no HTML-card or JSON-LD fallback. | 567 unique listings in captured New York page 1 state | 17,154 city markets in 51 state groups | `{"category":"new-york-ny","item_id":"1j2c5h6","rent_min":5075,"latitude":40.7766,"source":"apartments_apts_state_bootstrap"...}` |
 | [`hilton_listing`](#hilton_listing) | Active | bootstrap | ScrapeOps US proxy | Hilton destination hotels from authoritative server-rendered Next.js `__NEXT_DATA__`; no HTML or JSON-LD fallback. | Up to 20 | 20 major US city markets | `{"category":"new-york-ny","item_id":"NYCTEPO","title":"Tempo by Hilton New York Times Square","source":"hilton_next_data"...}` |
+| [`hermes_listing`](#hermes_listing) | Experimental | bootstrap | Configured ScrapeOps proxy | Hermès USA products from serialized Angular `hermes-state`; no HTML-card or JSON-LD fallback. | 40 (1 page, `women_shoes`) | 111 category URLs from `hermes_categories.py` | `{"category":"women_shoes","item_id":"H271161Z AA350","title":"Ottavia 50 pump","variant_title":"Grey","price":1700.0,"currency":"USD","source":"hermes_application_bootstrap"}` |
 | [`basspro_listing`](#basspro_listing) | Active | api | Akamai on the storefront legs (403 direct); the Coveo search leg must stay unproxied | Bass Pro Shops category listings from the storefront Coveo Headless search API (`platform.cloud.coveo.com/rest/search/v2`); taxonomy from the `__NEXT_DATA__.props.megaNavHtmlV2` mega-nav. | 96 (2 pages, rod-reel-combos) | 11 departments / 909 leaves (grouped mapping) | `{"category":"Fishing/Rod & Reel Combos","item_id":"3472884","title":"Bass Pro Shops Megacast Baitcast Combo","brand":"Bass Pro Shops","url":"https://www.basspro.com/p/bass-pro-shops-megacast-baitcast-combo","price":69.99,"availability":"InStock","source":"basspro_coveo"...}` |
 | [`booking_listing`](#booking_listing) | Active | bootstrap | none detected (anonymous SSR cruise) | Booking.com listings for the 80 homepage-exposed city destinations from the anonymous server-rendered Apollo cache (`ROOT_QUERY.lxAccommodations` -> `ROOT_QUERY.searchQueries.search().results`). | 33 (2 pages, `las-vegas`) | 80 city destinations in 38 regions (grouped mapping) from `booking_categories.py` | `{"category":"las-vegas","item_id":"15743439","title":"The Platinum Hotel Las Vegas","price":227.91,"currency":"EUR","rating":9.1,"reviews_count":8,"city":"Las Vegas","source":"booking_apollo_hydration"...}` |
 | [`marriott_listing`](#marriott_listing) | Active | bootstrap (Next.js `__NEXT_DATA__`) | ScrapeOps US residential proxy required | Marriott destination properties from the server-rendered `processedData.hotels` hydration collection, with `?pg=N` pagination and no fallback. | 12/page (`miami`) | 990 destinations across 11 regions from Marriott's Browse All Destinations catalogue | `{"category":"miami","item_id":"MIAJW","title":"JW Marriott Miami","rating":3.7,"reviews_count":1715,"source":"marriott_next_data_hydration"...}` |
@@ -5253,6 +5254,25 @@ The taxonomy contains 20 major US city destinations. Run one with
 landing pages at 20 hotels; the session-backed `/search/` inventory is out of
 scope. Requests use the configured US proxy, and missing/challenge bootstrap
 responses fail visibly. There is no direct-HTML or JSON-LD extraction path.
+
+### hermes_listing
+
+`hermes_listing` extracts products exclusively from the serialized Angular
+application state in `script#hermes-state`. It reads product records from the
+hydrated `products.items` collections (SKU, title, variant color, price, stock,
+URL and image assets); it does not parse rendered product cards or JSON-LD.
+The flat `HERMES_CATEGORIES` dictionary contains the 111 category URLs captured
+from the storefront. The current bootstrap contains 40 products for the
+`women_shoes` category on its first response.
+
+```bash
+scrapy crawl hermes_listing -s HTTPCACHE_ENABLED=False -a category=women_shoes
+```
+
+The ordered `FEED_EXPORT_FIELDS` cover category, product identity, title and
+variant, canonical URL, price/currency, availability, image, page/position,
+source URL, source marker and timestamp. Requests use the configured project
+proxy middleware; absent or invalid bootstrap state fails visibly.
 
 ### vinted_listing
 
