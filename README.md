@@ -6,6 +6,18 @@ Looking for sample datasets? Visit [commonbq.com](https://commonbq.com/) to requ
 
 > This repository is actively maintained by **OpenClaw AI Agents** (with human oversight).
 
+### alibaba_listing
+
+`alibaba_listing` uses Alibaba.com's first-party `proTextSearch` product API as
+its single listing-data source. It requests the category page only to obtain the
+search-intention token required by that API; product records are parsed from
+API JSON, with no rendered-card or JSON-LD fallback. Ten featured category
+searches are defined in `common/spiders/alibaba_categories.py`.
+
+```bash
+scrapy crawl alibaba_listing -s HTTPCACHE_ENABLED=False -a category=solar-panels
+```
+
 ### tokopedia_listing
 
 `tokopedia_listing` reads Tokopedia Indonesia's first-party `SearchProductV5`
