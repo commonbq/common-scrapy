@@ -1,0 +1,43 @@
+"""Ashley Furniture US product-category URLs discovered from storefront navigation."""
+
+ASHLEY_CATEGORIES = {
+    "Furniture": {
+        "bedroom": "https://www.ashleyfurniture.com/c/furniture/bedroom/",
+        "home_office": "https://www.ashleyfurniture.com/c/furniture/home-office/",
+        "kitchen_and_dining_room": "https://www.ashleyfurniture.com/c/furniture/kitchen-and-dining-room/",
+        "bar_stools": "https://www.ashleyfurniture.com/c/furniture/kitchen-and-dining-room/bar-stools/",
+        "living_room": "https://www.ashleyfurniture.com/c/furniture/living-room/",
+    },
+    "Deals": {
+        "black_friday_mattress": "https://www.ashleyfurniture.com/c/deals/black-friday/mattress/",
+        "cyber_monday_bedroom": "https://www.ashleyfurniture.com/c/deals/cyber-monday/bedroom/",
+        "cyber_monday_dining_room": "https://www.ashleyfurniture.com/c/deals/cyber-monday/dining-room/",
+        "cyber_monday_furniture": "https://www.ashleyfurniture.com/c/deals/cyber-monday/furniture/",
+        "cyber_monday_living_room": "https://www.ashleyfurniture.com/c/deals/cyber-monday/living-room/",
+        "free_shipping": "https://www.ashleyfurniture.com/c/deals/free-shipping/",
+        "home_decor": "https://www.ashleyfurniture.com/c/deals/home-decor/",
+        "lighting": "https://www.ashleyfurniture.com/c/deals/lighting/",
+        "massage_chair_deals": "https://www.ashleyfurniture.com/c/deals/massage-chair-deals/",
+        "price_cuts_accent_furniture": "https://www.ashleyfurniture.com/c/deals/price-cuts/accent-furniture/",
+        "price_cuts_rugs": "https://www.ashleyfurniture.com/c/deals/price-cuts/rugs-price-cuts/",
+        "ready_to_ship": "https://www.ashleyfurniture.com/c/deals/ready-to-ship/",
+    },
+    "Other": {
+        "clearance_furniture": "https://www.ashleyfurniture.com/c/clearance-furniture/",
+        "home_decor": "https://www.ashleyfurniture.com/c/home-decor/",
+        "interior_design_services": "https://www.ashleyfurniture.com/c/interior-design-services/",
+        "mattresses": "https://www.ashleyfurniture.com/c/mattresses/",
+        "sealy": "https://www.ashleyfurniture.com/c/mattresses/sealy/",
+        "serta": "https://www.ashleyfurniture.com/c/mattresses/serta/",
+        "shop_all_mattresses": "https://www.ashleyfurniture.com/c/mattresses/shop-all-mattresses",
+        "simmons_beautyrest": "https://www.ashleyfurniture.com/c/mattresses/simmons-beautyrest/",
+        "stearns_and_foster": "https://www.ashleyfurniture.com/c/mattresses/stearns-and-foster/",
+        "tempur_pedic": "https://www.ashleyfurniture.com/c/mattresses/tempur-pedic/",
+        "outdoor": "https://www.ashleyfurniture.com/c/outdoor/",
+        "outlet": "https://www.ashleyfurniture.com/c/outlet/",
+        "rugs": "https://www.ashleyfurniture.com/c/rugs/",
+        "storage": "https://www.ashleyfurniture.com/c/storage/",
+        "winter": "https://www.ashleyfurniture.com/c/winter/",
+        "winter_christmas": "https://www.ashleyfurniture.com/c/winter-christmas/",
+    },
+}
