@@ -5487,3 +5487,21 @@ Example hydrated output:
 The ordered `FEED_EXPORT_FIELDS` contract includes category context, product
 identity and description, normalized pricing and ratings, page position,
 provenance, the raw hydration product record, and timestamp.
+
+### CHANEL US (`chanel_listing`)
+
+Uses the first-party products-grid bootstrap embedded in each CHANEL US category page; it does not parse rendered product cards or JSON-LD. The category inventory is grouped by department in `common/spiders/chanel_categories.py`.
+
+```bash
+scrapy crawl chanel_listing -s HTTPCACHE_ENABLED=False -a category=us_fashion_handbags_1_1_1
+```
+
+The bootstrap provides product references, names, canonical URLs, collection/category labels, fabric/color descriptions, and product imagery. Fashion listing bootstrap records do not expose prices, so `price` is null. Product pages expose `page` metadata; the storefront currently hydrates the first listing page in its HTML bootstrap.
+
+Sample output (27 products emitted from one HTTP 200 bootstrap response):
+
+| product_id | name | subcategory | collection |
+| --- | --- | --- | --- |
+| AS6662B26924UG078 | Large Bucket Bag | Bucket Bags | Cruise 2026/27 |
+| AS6662B26914UG054 | Large Bucket Bag | Bucket Bags | Cruise 2026/27 |
+| AS6607B26738UG292 | Maxi Shopping Bag | Shopping Bags | Cruise 2026/27 |
