@@ -5487,3 +5487,19 @@ Example hydrated output:
 The ordered `FEED_EXPORT_FIELDS` contract includes category context, product
 identity and description, normalized pricing and ratings, page position,
 provenance, the raw hydration product record, and timestamp.
+
+### google_play_listing
+
+`google_play_listing` exports Google Play US app listings from the category page's
+`AF_initDataCallback` hydration state only. It does not fall back to rendered
+HTML cards or JSON-LD. The grouped `GOOGLE_PLAY_CATEGORIES` dictionary in
+`common/spiders/google_play_categories.py` contains the US app categories.
+Package name is the stable app identifier; prices are reported as zero USD
+because the category listing is for free/installable apps. Run a single category:
+
+```bash
+scrapy crawl google_play_listing -s HTTPCACHE_ENABLED=False -a category=SHOPPING
+```
+
+The feed includes category, package ID, app title and URL, rating, review count,
+icon, category-list position, source, raw hydration record and timestamp.
