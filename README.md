@@ -5487,3 +5487,18 @@ Example hydrated output:
 The ordered `FEED_EXPORT_FIELDS` contract includes category context, product
 identity and description, normalized pricing and ratings, page position,
 provenance, the raw hydration product record, and timestamp.
+
+### potterybarn_listing
+
+`potterybarn_listing` obtains its Constructor account/key from the Pottery
+Barn `window.__INITIAL_STATE__` bootstrap, then reads listing products only
+from Constructor's first-party Core Search API. It does not use the initial
+HTML shell or JSON-LD as a product-data fallback. The `POTTERYBARN_CATEGORIES`
+dictionary includes the 20 primary navigation routes from issue #418. API
+pagination is offset-based and bounded by `max_pages`.
+
+```bash
+scrapy crawl potterybarn_listing -s HTTPCACHE_ENABLED=False -a category=new -O potterybarn.jsonl
+```
+
+The uncached live crawl command and its result are documented in the PR for issue #418.
