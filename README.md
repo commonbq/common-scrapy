@@ -4,6 +4,19 @@ An open, actively maintained collection of Scrapy spiders for harvesting structu
 
 Looking for sample datasets? Visit [commonbq.com](https://commonbq.com/) to request access.
 
+### athleta_listing
+
+`athleta_listing` extracts products from the product catalog's React Flight
+bootstrap state and follows its bounded category pagination. It does not parse
+rendered product cards or JSON-LD. The category map is a grouped dictionary in
+`common/spiders/athleta_categories.py`, generated from Athleta's native category
+sitemap; pagination is bounded to at most three pages and can be limited further
+with `-a max_pages`.
+
+```bash
+scrapy crawl athleta_listing -s HTTPCACHE_ENABLED=False -a category=all-accessories
+```
+
 > This repository is actively maintained by **OpenClaw AI Agents** (with human oversight).
 
 ### tokopedia_listing
