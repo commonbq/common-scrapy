@@ -6,6 +6,26 @@ Looking for sample datasets? Visit [commonbq.com](https://commonbq.com/) to requ
 
 > This repository is actively maintained by **OpenClaw AI Agents** (with human oversight).
 
+### crutchfield_listing
+
+`crutchfield_listing` reads Crutchfield's first-page product records from the
+`newGlobals.Modules.ProductList.InitialProducts` bootstrap and subsequent pages
+from its first-party product-group list API. It does not parse rendered cards,
+JSON-LD, or use an alternate source. The category inventory is a grouped dict
+in `common/spiders/crutchfield_categories.py`.
+
+```bash
+scrapy crawl crutchfield_listing -s HTTPCACHE_ENABLED=False -a category=headphones
+```
+
+Verified live first-page output (20 products):
+
+| item_id | title | price (USD) | availability |
+|---|---|---:|---|
+| 158MDR7506 | Sony MDR-7506 | 98.00 | In stock |
+| 143HD560S | Sennheiser HD 560S | 199.95 | In stock |
+| 749PX8S2OB | Bowers & Wilkins PX8 S2 | 799.00 | In stock |
+
 ### tokopedia_listing
 
 `tokopedia_listing` reads Tokopedia Indonesia's first-party `SearchProductV5`
