@@ -6,6 +6,26 @@ Looking for sample datasets? Visit [commonbq.com](https://commonbq.com/) to requ
 
 > This repository is actively maintained by **OpenClaw AI Agents** (with human oversight).
 
+### crutchfield_listing
+
+`crutchfield_listing` reads Crutchfield's first-page product records from the
+`newGlobals.Modules.ProductList.InitialProducts` bootstrap and subsequent pages
+from its first-party product-group list API. It does not parse rendered cards,
+JSON-LD, or use an alternate source. The category inventory is a grouped dict
+in `common/spiders/crutchfield_categories.py`.
+
+```bash
+scrapy crawl crutchfield_listing -s HTTPCACHE_ENABLED=False -a category=headphones
+```
+
+Verified live first-page output (20 products):
+
+| item_id | title | price (USD) | availability |
+|---|---|---:|---|
+| 158MDR7506 | Sony MDR-7506 | 98.00 | In stock |
+| 143HD560S | Sennheiser HD 560S | 199.95 | In stock |
+| 749PX8S2OB | Bowers & Wilkins PX8 S2 | 799.00 | In stock |
+
 ### tokopedia_listing
 
 `tokopedia_listing` reads Tokopedia Indonesia's first-party `SearchProductV5`
@@ -5487,3 +5507,23 @@ Example hydrated output:
 The ordered `FEED_EXPORT_FIELDS` contract includes category context, product
 identity and description, normalized pricing and ratings, page position,
 provenance, the raw hydration product record, and timestamp.
+
+### aliexpress_listing
+
+`aliexpress_listing` reads product identity, titles, prices, and images exclusively
+from AliExpress's `window._dida_config_._init_data_` category-page bootstrap. It
+uses one data direction (bootstrap hydration), with no rendered-card, JSON-LD,
+or API fallback. The category map is a grouped dict in
+`common/spiders/aliexpress_categories.py`.
+
+```bash
+scrapy crawl aliexpress_listing -s HTTPCACHE_ENABLED=False -a category=beauty-health
+```
+
+Verified live crawl output (60 products from the first page):
+
+| item_id | title | price (USD) |
+|---|---|---:|
+| 3256812942013677 | Extreme Wide Leg Fold Over Pants, Casual Lounge Sweatpants, Summer Airport Spring High Waist Trousers for Women | 8.65 |
+| 3256808604415707 | Women Sexy O Neck Mesh Crystal Diamonds Flower Performance Costume Stage Dancer Mini Stretchy Night Club Party Dress | 62.00 |
+| 3256812256679472 | New Summer Sleeveless Drawstring Hanging Neck, Off Shoulder Splicing, Wrinkle Large Swing Skincare Long Dress | 98.39 |
