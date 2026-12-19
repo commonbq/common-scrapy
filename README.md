@@ -5507,3 +5507,23 @@ Example hydrated output:
 The ordered `FEED_EXPORT_FIELDS` contract includes category context, product
 identity and description, normalized pricing and ratings, page position,
 provenance, the raw hydration product record, and timestamp.
+
+### aliexpress_listing
+
+`aliexpress_listing` reads product identity, titles, prices, and images exclusively
+from AliExpress's `window._dida_config_._init_data_` category-page bootstrap. It
+uses one data direction (bootstrap hydration), with no rendered-card, JSON-LD,
+or API fallback. The category map is a grouped dict in
+`common/spiders/aliexpress_categories.py`.
+
+```bash
+scrapy crawl aliexpress_listing -s HTTPCACHE_ENABLED=False -a category=beauty-health
+```
+
+Verified live crawl output (60 products from the first page):
+
+| item_id | title | price (USD) |
+|---|---|---:|
+| 3256812942013677 | Extreme Wide Leg Fold Over Pants, Casual Lounge Sweatpants, Summer Airport Spring High Waist Trousers for Women | 8.65 |
+| 3256808604415707 | Women Sexy O Neck Mesh Crystal Diamonds Flower Performance Costume Stage Dancer Mini Stretchy Night Club Party Dress | 62.00 |
+| 3256812256679472 | New Summer Sleeveless Drawstring Hanging Neck, Off Shoulder Splicing, Wrinkle Large Swing Skincare Long Dress | 98.39 |
